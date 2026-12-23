@@ -1290,6 +1290,11 @@ window.CPRoomGuideGoTo = function (bkey, roomNum) {
 };
 
 // Standalone site (rbabroomguide.github.io): no CheckPoint hub around it.
+const mountRoomGuide = window.CPMountRoomGuide;
+window.CPMountRoomGuide = function () {
+  mountRoomGuide();
+  if (window.CPMountRoomFloat) window.CPMountRoomFloat(); // the Float button (float.js)
+};
 document.addEventListener("DOMContentLoaded", () => {
   if (isAuthed()) {
     $("#authGate").classList.add("hidden");
